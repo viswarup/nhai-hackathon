@@ -10,9 +10,12 @@ sample_data/
 !demo_data/*
 
 # Generated runtime outputs & local submission PDFs/XLSX (containing NH-753B evidence)
-data/
-evidence/
-submission/
+/data/
+/evidence/
+/submission/
+!demo_data/
+!demo_data/evidence/
+!demo_data/evidence/*.png
 *.db
 *.sqlite3
 
