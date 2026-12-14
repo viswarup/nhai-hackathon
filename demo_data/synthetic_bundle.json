@@ -8,56 +8,85 @@
     "existing_length_km": 20.4,
     "base_civil_cost_cr": 412.5,
     "total_project_cost_cr": 620.0,
-    "audit_runtime_sec": 0.12,
+    "audit_runtime_sec": 0.14,
     "mode_label": "Synthetic Demo Mode (No Proprietary DPR Data)"
   },
   "summary": {
-    "total_observations": 3,
-    "by_severity": { "Critical": 1, "Major": 1, "Minor": 1, "Advisory": 0 },
-    "by_suite": { "Hygiene": 1, "TCS_CAD": 0, "Structures": 1, "Geometry_IRC": 1, "Cost_Land": 0 },
-    "facts_extracted": 42,
-    "cad_sheets_parsed": 4,
-    "curves_checked": 18
+    "total_observations": 4,
+    "by_severity": { "Critical": 2, "Major": 1, "Minor": 0, "Advisory": 1 },
+    "by_suite": { "Hygiene": 1, "TCS_CAD": 1, "Structures": 1, "Geometry_IRC": 1, "Cost_Land": 0 },
+    "facts_extracted": 48,
+    "cad_sheets_parsed": 2,
+    "curves_checked": 24
   },
   "documents": [],
   "dag_nodes": [
     { "id": "N1", "label": "Standards & Scope", "docs": ["Schedule D", "Schedule B"], "downstream": ["N2", "N3", "N4", "N6"], "status": "Pass", "direct_count": 0, "tainted_downstream": false },
     { "id": "N2", "label": "Alignment & Geometry", "docs": ["Curve Reports.xlsx"], "downstream": ["N3", "N4"], "status": "Warn", "direct_count": 1, "tainted_downstream": false },
-    { "id": "N3", "label": "Cross-Sections (CAD & Schedule)", "docs": ["TCS.pdf", "TCS Schedule.pdf"], "downstream": ["N4", "N5"], "status": "Pass", "direct_count": 0, "tainted_downstream": true },
+    { "id": "N3", "label": "Cross-Sections (CAD)", "docs": ["TCS.pdf", "TCS Schedule.pdf"], "downstream": ["N4", "N5"], "status": "Pass", "direct_count": 1, "tainted_downstream": true },
     { "id": "N4", "label": "Structures & Facilities", "docs": ["Schedule B §7"], "downstream": ["N5", "N6"], "status": "Fail", "direct_count": 1, "tainted_downstream": true },
-    { "id": "N5", "label": "BOQ & Cost Estimate", "docs": ["Cost Estimate.xlsx"], "downstream": ["N6"], "status": "Warn", "direct_count": 0, "tainted_downstream": true },
-    { "id": "N6", "label": "Executive Appraisal", "docs": ["PATSC PPT"], "downstream": [], "status": "Warn", "direct_count": 1, "tainted_downstream": true }
+    { "id": "N5", "label": "BOQ & Cost Estimate", "docs": ["Cost Estimate.xlsx"], "downstream": ["N6"], "status": "Fail", "direct_count": 1, "tainted_downstream": true },
+    { "id": "N6", "label": "Executive Appraisal", "docs": ["PATSC PPT"], "downstream": [], "status": "Warn", "direct_count": 0, "tainted_downstream": true }
   ],
   "corridor_strip": {
     "start_m": 10000,
     "end_m": 30000,
     "tcs_segments": [
-      { "sr_no": 1, "from_raw": "10+000", "to_raw": "18+000", "from_m": 10000, "to_m": 18000, "length_m": 8000, "tcs_id": "TCS-1" },
-      { "sr_no": 2, "from_raw": "18+000", "to_raw": "22+000", "from_m": 18000, "to_m": 22000, "length_m": 4000, "tcs_id": "TCS-7A" },
-      { "sr_no": 3, "from_raw": "22+000", "to_raw": "30+000", "from_m": 22000, "to_m": 30000, "length_m": 8000, "tcs_id": "TCS-1" }
+      { "sr_no": 1, "from_raw": "10+000", "to_raw": "16+500", "from_m": 10000, "to_m": 16500, "length_m": 6500, "tcs_id": "TCS-1" },
+      { "sr_no": 2, "from_raw": "16+500", "to_raw": "20+500", "from_m": 16500, "to_m": 20500, "length_m": 4000, "tcs_id": "TCS-7A" },
+      { "sr_no": 3, "from_raw": "20+500", "to_raw": "23+000", "from_m": 20500, "to_m": 23000, "length_m": 2500, "tcs_id": "TCS-8A" },
+      { "sr_no": 4, "from_raw": "23+000", "to_raw": "30+000", "from_m": 23000, "to_m": 30000, "length_m": 7000, "tcs_id": "TCS-1" }
     ],
-    "geometry_flags": [{ "type": "H_DES", "chainage_m": 19500, "detail": "R=310m < 400m" }]
+    "geometry_flags": [
+      { "type": "H_DES", "chainage_m": 15200, "detail": "R=320m < 400m" },
+      { "type": "H_ABS", "chainage_m": 19500, "detail": "R=230m < 250m" },
+      { "type": "V_ISD", "chainage_m": 24800, "detail": "K=92 < 135 ISD" }
+    ]
   },
   "matrices": {
     "structures": {
       "rows": [
         { "structure_type": "Major Bridge", "schedule_b": 2, "patsc_ppt": "2", "cost_estimate": 2, "status": "Match" },
+        { "structure_type": "Minor Bridge", "schedule_b": 8, "patsc_ppt": "8", "cost_estimate": 8, "status": "Match" },
         { "structure_type": "VUP", "schedule_b": 3, "patsc_ppt": "4", "cost_estimate": 3, "status": "Mismatch" },
-        { "structure_type": "Box Culvert", "schedule_b": 24, "patsc_ppt": "24", "cost_estimate": 24, "status": "Match" }
+        { "structure_type": "Box Culvert", "schedule_b": 24, "patsc_ppt": "23", "cost_estimate": 24, "status": "Mismatch" },
+        { "structure_type": "Pipe Culvert", "schedule_b": 10, "patsc_ppt": "10", "cost_estimate": 10, "status": "Match" }
       ]
     },
     "tcs": {
       "total_pdf_m": 20000,
       "total_cost_lane_cfg_m": 20000,
       "rows": [
-        { "tcs_id": "TCS-1", "tcs_schedule_pdf_m": 16000, "cost_lane_cfg_m": 16000, "diff_m": 0, "status": "Match" },
-        { "tcs_id": "TCS-7A", "tcs_schedule_pdf_m": 4000, "cost_lane_cfg_m": 4000, "diff_m": 0, "status": "Match" }
+        { "tcs_id": "TCS-1", "tcs_schedule_pdf_m": 13500, "cost_lane_cfg_m": 13500, "diff_m": 0, "status": "Match" },
+        { "tcs_id": "TCS-7A", "tcs_schedule_pdf_m": 4000, "cost_lane_cfg_m": 4000, "diff_m": 0, "status": "Match" },
+        { "tcs_id": "TCS-8A", "tcs_schedule_pdf_m": 2500, "cost_lane_cfg_m": 2500, "diff_m": 0, "status": "Match" }
       ],
-      "cad_sheets": []
+      "cad_sheets": [
+        {
+          "tcs_id": "TCS-1",
+          "page": 2,
+          "title_desc": "4-Lane Carriageway with NJCB Median (Open Country)",
+          "dimensions_mm": [1500, 7000],
+          "layers": { "BC_mm": 40, "DBM_mm": 50, "WMM_mm": 250, "GSB_mm": 200 },
+          "vector_paths": 12450,
+          "evidence_img": "evidence/demo_cad_tcs1.png"
+        },
+        {
+          "tcs_id": "TCS-7A",
+          "page": 3,
+          "title_desc": "4-Lane Built-Up Section with Drain & Footpath",
+          "dimensions_mm": [1500, 2000, 7000],
+          "layers": { "BC_mm": 40, "DBM_mm": 50, "WMM_mm": 250, "GSB_mm": 200 },
+          "vector_paths": 9840,
+          "evidence_img": "evidence/demo_cad_tcs1.png"
+        }
+      ]
     },
     "cost_land": {
       "rows": [
-        { "metric": "Total Project Cost HAM (Rs. Cr)", "cost_estimate": 620.0, "patsc_ppt": 620.0, "draft_dpr": 620.0, "status": "Match" }
+        { "metric": "Base Civil Cost (Rs. Cr)", "cost_estimate": 412.5, "patsc_ppt": 412.5, "draft_dpr": 412.5, "status": "Match" },
+        { "metric": "Total Project Cost HAM (Rs. Cr)", "cost_estimate": 620.0, "patsc_ppt": 620.0, "draft_dpr": 625.4, "status": "Mismatch" },
+        { "metric": "Forest Land Area (Ha)", "cost_estimate": 48.2, "patsc_ppt": 32.5, "draft_dpr": 39.8, "status": "Mismatch" }
       ]
     }
   },
@@ -68,16 +97,63 @@
       "dag_node": "N4",
       "severity": "Critical",
       "discipline": "Structures Reconciliation",
-      "title": "Synthetic Demo: VUP Count Mismatch (Schedule B = 3 vs PATSC PPT = 4)",
-      "description": "Synthetic demonstration finding showing cross-document reconciliation between Schedule B and PATSC PPT.",
-      "rule_ref": "Schedule B §7.7 vs PATSC Appraisal Deck",
-      "suggested_action": "Verify VUP inventory and update PATSC PPT summary.",
-      "chainage_start_m": 19500,
-      "chainage_end_m": 19500,
-      "chainage_label": "19+500",
-      "source_a": { "doc_id": "DEMO_SB", "file_name": "Schedule_B_Demo.pdf", "doc_type": "pdf", "location": { "page": 12 }, "raw_text": "VUP = 3 Nos." },
-      "source_b": { "doc_id": "DEMO_PPT", "file_name": "PATSC_PPT_Demo.pptx", "doc_type": "pptx", "location": { "slide": 8 }, "raw_text": "VUP = 4 Nos." },
+      "title": "VUP Count Discrepancy: Schedule B (3) vs PATSC PPT (4) vs Cost Estimate (3)",
+      "description": "Cross-document reconciliation for Vehicular Underpasses (VUP) shows inconsistent counts between contractual Schedule B §7.7 (3 Nos.), Cost Estimate BOQ (3 Nos.), and PATSC Appraisal PPT Slide 8 (4 Nos.).",
+      "rule_ref": "Schedule B §7.7 vs PATSC Appraisal Deck vs BOQ",
+      "suggested_action": "Verify the VUP inventory and update PATSC PPT Slide 8 prior to committee appraisal.",
+      "chainage_start_m": 18200,
+      "chainage_end_m": 18200,
+      "chainage_label": "18+200",
+      "source_a": {
+        "doc_id": "DEMO_SB",
+        "file_name": "Schedule_B_Demo.pdf",
+        "doc_type": "pdf",
+        "location": { "page": 12, "section": "7.7" },
+        "raw_text": "Schedule B §7.7 Row 3: Vehicular Underpass (VUP) = 3 Nos.",
+        "evidence_img": "evidence/demo_sched_b.png"
+      },
+      "source_b": {
+        "doc_id": "DEMO_PPT",
+        "file_name": "PATSC_PPT_Demo.pptx",
+        "doc_type": "pptx",
+        "location": { "slide": 8, "section": "Proposed Structures" },
+        "raw_text": "PATSC PPT Slide 8: VUP = 4 Nos.",
+        "table_preview": [
+          ["Source Document", "VUP Count"],
+          ["Schedule B §7.7", "3"],
+          ["PATSC PPT Slide 8", "4"],
+          ["Cost Estimate (Live BOQ)", "3"]
+        ]
+      },
       "impact_nodes": ["N4", "N5", "N6"]
+    },
+    {
+      "obs_id": "DEMO-FIN-01",
+      "suite": "Cost_Land",
+      "dag_node": "N5",
+      "severity": "Critical",
+      "discipline": "Land & Forest Clearance",
+      "title": "Three-Way Forest Area Conflict: 32.5 Ha (PPT) vs 39.8 Ha (DPR) vs 48.2 Ha (Cost Estimate)",
+      "description": "Forest diversion area disagrees across the Cost Estimate Forest-LA tab (48.2 Ha), Draft DPR Ch. 7 (39.8 Ha), and PATSC PPT Slide 12 (32.5 Ha).",
+      "rule_ref": "NHAI Land Acquisition & Forest Clearance Parity",
+      "suggested_action": "Reconcile surveyed Forest Ha across Forest-LA BOQ, Draft DPR, and PATSC PPT.",
+      "chainage_start_m": 12500,
+      "chainage_end_m": 14500,
+      "chainage_label": "12+500 - 14+500",
+      "source_a": {
+        "doc_id": "DEMO_XLS",
+        "file_name": "Cost_Estimate_Demo.xlsx",
+        "doc_type": "xlsx",
+        "location": { "sheet": "Forest-LA", "cell": "D5:D6" },
+        "raw_text": "Forest-LA: Total = 48.20 Ha",
+        "table_preview": [
+          ["Document", "Forest Area (Ha)"],
+          ["Cost Estimate (Forest-LA)", "48.20"],
+          ["Draft DPR Ch. 7", "39.80"],
+          ["PATSC PPT Slide 12", "32.50"]
+        ]
+      },
+      "impact_nodes": ["N5", "N6"]
     },
     {
       "obs_id": "DEMO-IRC-01",
@@ -85,28 +161,48 @@
       "dag_node": "N2",
       "severity": "Major",
       "discipline": "Geometric Design (IRC)",
-      "title": "Synthetic Demo: Horizontal Curve Radius 310m Below Desirable Minimum (400m)",
-      "description": "Curve at Ch. 19+500 has R=310m < 400m desirable minimum for 100 km/h Plain/Rolling terrain.",
-      "rule_ref": "IRC:SP:84-2019 Clause 2.9.4 Table 2.6",
-      "suggested_action": "Confirm 80 km/h speed restriction signage in Schedule B.",
+      "title": "Horizontal Curve Radius (230 m) Below IRC:SP:84-2019 Absolute Minimum (250 m)",
+      "description": "Curve at Ch. 19+500 has R = 230.0 m, violating IRC:SP:84-2019 Clause 2.9.4 Table 2.6 absolute minimum radius (250 m) for Plain/Rolling terrain.",
+      "rule_ref": "IRC:SP:84-2019 Clause 2.9.4, Table 2.6",
+      "suggested_action": "Realign curve to R >= 250 m or document explicit speed-restriction exemption in Schedule B.",
       "chainage_start_m": 19500,
       "chainage_end_m": 19500,
       "chainage_label": "19+500",
-      "source_a": { "doc_id": "DEMO_CR", "file_name": "Curve_Reports_Demo.xlsx", "doc_type": "xlsx", "location": { "sheet": "REF1", "row": 5 }, "raw_text": "Ch. 19+500 R=310m" },
-      "impact_nodes": ["N2", "N3"]
+      "source_a": {
+        "doc_id": "DEMO_CR",
+        "file_name": "Curve_Reports_Demo.xlsx",
+        "doc_type": "xlsx",
+        "location": { "sheet": "REF1", "row": 14 },
+        "raw_text": "Ch. 19+500 | Radius = 230.0 m | Design Speed = 80 km/h",
+        "table_preview": [
+          ["Curve", "Chainage", "Observed R (m)", "IRC Abs Min (m)"],
+          ["Curve.12", "19+500", "230.0", "250.0"]
+        ]
+      },
+      "impact_nodes": ["N2", "N3", "N4"]
     },
     {
-      "obs_id": "DEMO-HYG-01",
-      "suite": "Hygiene",
-      "dag_node": "N6",
-      "severity": "Minor",
-      "discipline": "Document Hygiene",
-      "title": "Synthetic Demo: Run with --data-dir to Audit Real NHAI DPR Files",
-      "description": "Launch python run.py --data-dir '/path/to/NH753B Sagbara Netrang' to execute the full audit on NHAI sample files.",
-      "rule_ref": "Workbench Usage Note",
-      "suggested_action": "Pass --data-dir pointing to the local DPR directory.",
-      "chainage_label": "Project-Wide",
-      "impact_nodes": ["N6"]
+      "obs_id": "DEMO-TCS-03",
+      "suite": "TCS_CAD",
+      "dag_node": "N3",
+      "severity": "Advisory",
+      "discipline": "CAD Drawing Extraction",
+      "title": "CAD Cross-Section Verification Passed (TCS-1 & TCS-7A Match Schedule B Widths)",
+      "description": "Vector CAD extraction verified 7000 mm carriageway, 1500 mm paved shoulder, and pavement layers (40mm BC / 50mm DBM / 250mm WMM / 200mm GSB).",
+      "rule_ref": "Schedule B §1.1, §2.5.5 & IRC:SP:84-2019",
+      "suggested_action": "Verified—no action required. Annotated CAD evidence attached.",
+      "chainage_start_m": 10000,
+      "chainage_end_m": 16500,
+      "chainage_label": "10+000 - 16+500",
+      "source_a": {
+        "doc_id": "DEMO_CAD",
+        "file_name": "Demo_TCS_Drawings.pdf",
+        "doc_type": "cad_pdf",
+        "location": { "page": 2, "tcs_id": "TCS-1" },
+        "raw_text": "TCS-1 | Dims: [1500, 7000] mm | Layers: BC 40mm, DBM 50mm, WMM 250mm, GSB 200mm",
+        "evidence_img": "evidence/demo_cad_tcs1.png"
+      },
+      "impact_nodes": ["N3"]
     }
   ]
 }

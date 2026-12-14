@@ -46,6 +46,12 @@ def main() -> None:
         os.makedirs(out_dir, exist_ok=True)
         demo_json = os.path.join(repo_root, "demo_data", "synthetic_bundle.json")
         shutil.copy(demo_json, os.path.join(out_dir, "audit_bundle.json"))
+        demo_ev_src = os.path.join(repo_root, "demo_data", "evidence")
+        demo_ev_dst = os.path.join(out_dir, "evidence")
+        if os.path.isdir(demo_ev_src):
+            os.makedirs(demo_ev_dst, exist_ok=True)
+            for fn in os.listdir(demo_ev_src):
+                shutil.copy(os.path.join(demo_ev_src, fn), os.path.join(demo_ev_dst, fn))
         from backend.storage import init_db
         init_db(os.path.join(out_dir, "dpr_audit.db"))
         print("[NHAI DPR Inspector] Loaded synthetic demo bundle.")
