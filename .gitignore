@@ -1,0 +1,26 @@
+# Ignore proprietary DPR datasets (per NHAI Hackathon Terms & Notes)
+sample_data/
+*.pdf
+*.xlsx
+*.xls
+*.pptx
+*.ppt
+*.kmz
+*.kml
+!demo_data/*
+
+# Generated runtime outputs & local submission PDFs/XLSX (containing NH-753B evidence)
+data/
+evidence/
+submission/
+*.db
+*.sqlite3
+
+# Python & Node artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+frontend/node_modules/
+.DS_Store

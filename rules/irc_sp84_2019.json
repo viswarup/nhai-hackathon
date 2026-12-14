@@ -1,0 +1,58 @@
+{
+  "standard": "IRC:SP:84-2019",
+  "title": "Manual of Specifications and Standards for Four Laning of Highways",
+  "terrain_default": "Plain and Rolling",
+  "rules": {
+    "design_speed": {
+      "clause": "IRC:SP:84-2019 Clause 2.2",
+      "plain_rolling_ruling_kmph": 100,
+      "plain_rolling_minimum_kmph": 80,
+      "mountainous_ruling_kmph": 60,
+      "mountainous_minimum_kmph": 40
+    },
+    "horizontal_curve_radius": {
+      "clause": "IRC:SP:84-2019 Clause 2.9.4, Table 2.6",
+      "plain_rolling_desirable_min_m": 400.0,
+      "plain_rolling_absolute_min_m": 250.0,
+      "mountainous_desirable_min_m": 150.0,
+      "mountainous_absolute_min_m": 75.0
+    },
+    "superelevation": {
+      "clause": "IRC:SP:84-2019 Clause 2.9.3",
+      "max_pct": 7.0,
+      "urban_or_desirable_min_pct": 5.0
+    },
+    "gradient": {
+      "clause": "IRC:SP:84-2019 Clause 2.12",
+      "plain_rolling_ruling_pct": 2.5,
+      "plain_rolling_limiting_pct": 3.3,
+      "plain_rolling_exceptional_pct": 5.0
+    },
+    "vertical_k_values": {
+      "clause": "IRC:SP:84-2019 / Schedule B Clause 2.1 (ISD mandatory) & Curve Reports K Values",
+      "by_speed_kmph": {
+        "100": { "summit_ssd": 73.6, "summit_isd": 135.0, "valley_hsd": 41.5 },
+        "80":  { "summit_ssd": 38.4, "summit_isd": 70.4,  "valley_hsd": 27.9 },
+        "65":  { "summit_ssd": 18.4, "summit_isd": 33.8,  "valley_hsd": 17.4 },
+        "60":  { "summit_ssd": 14.5, "summit_isd": 26.7,  "valley_hsd": 14.9 },
+        "50":  { "summit_ssd": 8.2,  "summit_isd": 15.0,  "valley_hsd": 10.0 },
+        "40":  { "summit_ssd": 4.6,  "summit_isd": 8.4,   "valley_hsd": 6.6 }
+      }
+    },
+    "cross_section_schedule_b": {
+      "clause": "Schedule B Clause 1.1-1.2 & Clause 2.5.5 (IRC:SP:84-2019)",
+      "carriageway_lane_width_mm": 3500,
+      "two_lane_cw_width_mm": 7000,
+      "paved_shoulder_open_mm": 1500,
+      "paved_carriageway_4lane_m": 18.0,
+      "paved_carriageway_builtup_m": 20.0,
+      "njcb_median_total_m": 1.61
+    },
+    "underpass_clearances": {
+      "clause": "Schedule B Clause 2.6.2 (IRC:SP:84-2019 Clause 2.10.2)",
+      "VUP":  { "vertical_m": 5.5, "horizontal_m": 20.0 },
+      "LVUP": { "vertical_m": 4.0, "horizontal_m": 12.0 },
+      "SVUP": { "vertical_m": 4.0, "horizontal_m": 7.0 }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "project": {
+    "name": "NH-XX Demo Corridor (Sample Town A – Town B Bypass)",
+    "state": "Demo State",
+    "mode": "Hybrid Annuity Mode (HAM)",
+    "design_chainage": "10+000 to 30+000",
+    "length_km": 20.0,
+    "existing_length_km": 20.4,
+    "base_civil_cost_cr": 412.5,
+    "total_project_cost_cr": 620.0,
+    "audit_runtime_sec": 0.12,
+    "mode_label": "Synthetic Demo Mode (No Proprietary DPR Data)"
+  },
+  "summary": {
+    "total_observations": 3,
+    "by_severity": { "Critical": 1, "Major": 1, "Minor": 1, "Advisory": 0 },
+    "by_suite": { "Hygiene": 1, "TCS_CAD": 0, "Structures": 1, "Geometry_IRC": 1, "Cost_Land": 0 },
+    "facts_extracted": 42,
+    "cad_sheets_parsed": 4,
+    "curves_checked": 18
+  },
+  "documents": [],
+  "dag_nodes": [
+    { "id": "N1", "label": "Standards & Scope", "docs": ["Schedule D", "Schedule B"], "downstream": ["N2", "N3", "N4", "N6"], "status": "Pass", "direct_count": 0, "tainted_downstream": false },
+    { "id": "N2", "label": "Alignment & Geometry", "docs": ["Curve Reports.xlsx"], "downstream": ["N3", "N4"], "status": "Warn", "direct_count": 1, "tainted_downstream": false },
+    { "id": "N3", "label": "Cross-Sections (CAD & Schedule)", "docs": ["TCS.pdf", "TCS Schedule.pdf"], "downstream": ["N4", "N5"], "status": "Pass", "direct_count": 0, "tainted_downstream": true },
+    { "id": "N4", "label": "Structures & Facilities", "docs": ["Schedule B §7"], "downstream": ["N5", "N6"], "status": "Fail", "direct_count": 1, "tainted_downstream": true },
+    { "id": "N5", "label": "BOQ & Cost Estimate", "docs": ["Cost Estimate.xlsx"], "downstream": ["N6"], "status": "Warn", "direct_count": 0, "tainted_downstream": true },
+    { "id": "N6", "label": "Executive Appraisal", "docs": ["PATSC PPT"], "downstream": [], "status": "Warn", "direct_count": 1, "tainted_downstream": true }
+  ],
+  "corridor_strip": {
+    "start_m": 10000,
+    "end_m": 30000,
+    "tcs_segments": [
+      { "sr_no": 1, "from_raw": "10+000", "to_raw": "18+000", "from_m": 10000, "to_m": 18000, "length_m": 8000, "tcs_id": "TCS-1" },
+      { "sr_no": 2, "from_raw": "18+000", "to_raw": "22+000", "from_m": 18000, "to_m": 22000, "length_m": 4000, "tcs_id": "TCS-7A" },
+      { "sr_no": 3, "from_raw": "22+000", "to_raw": "30+000", "from_m": 22000, "to_m": 30000, "length_m": 8000, "tcs_id": "TCS-1" }
+    ],
+    "geometry_flags": [{ "type": "H_DES", "chainage_m": 19500, "detail": "R=310m < 400m" }]
+  },
+  "matrices": {
+    "structures": {
+      "rows": [
+        { "structure_type": "Major Bridge", "schedule_b": 2, "patsc_ppt": "2", "cost_estimate": 2, "status": "Match" },
+        { "structure_type": "VUP", "schedule_b": 3, "patsc_ppt": "4", "cost_estimate": 3, "status": "Mismatch" },
+        { "structure_type": "Box Culvert", "schedule_b": 24, "patsc_ppt": "24", "cost_estimate": 24, "status": "Match" }
+      ]
+    },
+    "tcs": {
+      "total_pdf_m": 20000,
+      "total_cost_lane_cfg_m": 20000,
+      "rows": [
+        { "tcs_id": "TCS-1", "tcs_schedule_pdf_m": 16000, "cost_lane_cfg_m": 16000, "diff_m": 0, "status": "Match" },
+        { "tcs_id": "TCS-7A", "tcs_schedule_pdf_m": 4000, "cost_lane_cfg_m": 4000, "diff_m": 0, "status": "Match" }
+      ],
+      "cad_sheets": []
+    },
+    "cost_land": {
+      "rows": [
+        { "metric": "Total Project Cost HAM (Rs. Cr)", "cost_estimate": 620.0, "patsc_ppt": 620.0, "draft_dpr": 620.0, "status": "Match" }
+      ]
+    }
+  },
+  "observations": [
+    {
+      "obs_id": "DEMO-STR-VUP",
+      "suite": "Structures",
+      "dag_node": "N4",
+      "severity": "Critical",
+      "discipline": "Structures Reconciliation",
+      "title": "Synthetic Demo: VUP Count Mismatch (Schedule B = 3 vs PATSC PPT = 4)",
+      "description": "Synthetic demonstration finding showing cross-document reconciliation between Schedule B and PATSC PPT.",
+      "rule_ref": "Schedule B §7.7 vs PATSC Appraisal Deck",
+      "suggested_action": "Verify VUP inventory and update PATSC PPT summary.",
+      "chainage_start_m": 19500,
+      "chainage_end_m": 19500,
+      "chainage_label": "19+500",
+      "source_a": { "doc_id": "DEMO_SB", "file_name": "Schedule_B_Demo.pdf", "doc_type": "pdf", "location": { "page": 12 }, "raw_text": "VUP = 3 Nos." },
+      "source_b": { "doc_id": "DEMO_PPT", "file_name": "PATSC_PPT_Demo.pptx", "doc_type": "pptx", "location": { "slide": 8 }, "raw_text": "VUP = 4 Nos." },
+      "impact_nodes": ["N4", "N5", "N6"]
+    },
+    {
+      "obs_id": "DEMO-IRC-01",
+      "suite": "Geometry_IRC",
+      "dag_node": "N2",
+      "severity": "Major",
+      "discipline": "Geometric Design (IRC)",
+      "title": "Synthetic Demo: Horizontal Curve Radius 310m Below Desirable Minimum (400m)",
+      "description": "Curve at Ch. 19+500 has R=310m < 400m desirable minimum for 100 km/h Plain/Rolling terrain.",
+      "rule_ref": "IRC:SP:84-2019 Clause 2.9.4 Table 2.6",
+      "suggested_action": "Confirm 80 km/h speed restriction signage in Schedule B.",
+      "chainage_start_m": 19500,
+      "chainage_end_m": 19500,
+      "chainage_label": "19+500",
+      "source_a": { "doc_id": "DEMO_CR", "file_name": "Curve_Reports_Demo.xlsx", "doc_type": "xlsx", "location": { "sheet": "REF1", "row": 5 }, "raw_text": "Ch. 19+500 R=310m" },
+      "impact_nodes": ["N2", "N3"]
+    },
+    {
+      "obs_id": "DEMO-HYG-01",
+      "suite": "Hygiene",
+      "dag_node": "N6",
+      "severity": "Minor",
+      "discipline": "Document Hygiene",
+      "title": "Synthetic Demo: Run with --data-dir to Audit Real NHAI DPR Files",
+      "description": "Launch python run.py --data-dir '/path/to/NH753B Sagbara Netrang' to execute the full audit on NHAI sample files.",
+      "rule_ref": "Workbench Usage Note",
+      "suggested_action": "Pass --data-dir pointing to the local DPR directory.",
+      "chainage_label": "Project-Wide",
+      "impact_nodes": ["N6"]
+    }
+  ]
+}

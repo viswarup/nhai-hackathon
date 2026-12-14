@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NHAI DPR Appraisal Workbench</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="top-left">
+          <div class="brand-row">
+            <span class="pill-brand">NHAI DPR Inspector</span>
+            <h1 id="project-title" class="project-title">NH-753B Appraisal Workbench</h1>
+          </div>
+          <p id="project-sub" class="project-sub"></p>
+        </div>
+        <div class="header-actions">
+          <div id="kpi-pills" class="kpi-pills"></div>
+          <a href="/api/export/xlsx?confirmed_only=false" class="btn btn-green">⬇ Export Memo (.xlsx)</a>
+          <a id="btn-export-confirmed" href="/api/export/xlsx?confirmed_only=true" class="btn btn-blue hidden">✓ Confirmed (0)</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-stack">
+      <!-- Compact Top Control Strip: DAG + Corridor Slider side-by-side / stacked cleanly -->
+      <section class="top-controls-grid">
+        <!-- Slim 6-Node Dependency DAG -->
+        <div class="panel panel-compact">
+          <div class="panel-header-slim">
+            <span class="panel-title">Dependency DAG</span>
+            <button id="btn-clear-dag" class="link-btn hidden">Reset</button>
+          </div>
+          <div id="dag-grid" class="dag-stepper"></div>
+        </div>
+
+        <!-- Interactive Corridor Slider + Clickable Dots -->
+        <div class="panel panel-compact">
+          <div class="panel-header-slim">
+            <span id="strip-title" class="panel-title">Corridor Explorer</span>
+            <div class="slider-readout">
+              <span id="slider-badge" class="slider-badge">Full Corridor (56.23 km)</span>
+              <button id="btn-clear-ch" class="btn-mini hidden">Show All</button>
+            </div>
+          </div>
+
+          <div id="tcs-strip" class="tcs-strip"></div>
+
+          <!-- Interactive Chainage Scrubber -->
+          <div class="slider-wrap">
+            <input
+              id="ch-slider"
+              type="range"
+              min="116670"
+              max="172900"
+              step="100"
+              value="116670"
+              class="ch-slider"
+            />
+          </div>
+
+          <div id="pin-strip" class="pin-strip"></div>
+          <div class="strip-axis">
+            <span>116+670</span>
+            <span>130+000</span>
+            <span>140+940 (Toll)</span>
+            <span>155+000</span>
+            <span>172+900</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clean Navigation Tabs + Inline Search -->
+      <div class="tabs-bar">
+        <nav class="tabs">
+          <button class="tab active" data-tab="observations">Findings <span id="tab-obs-count"></span></button>
+          <button class="tab" data-tab="matrices">Reconciliation Matrices</button>
+          <button class="tab" data-tab="cad">CAD Cross-Sections <span id="tab-cad-count"></span></button>
+        </nav>
+        <div id="obs-filters" class="inline-filters">
+          <select id="f-sev" class="select">
+            <option value="All">Severity: All</option>
+            <option value="Critical">Critical</option>
+            <option value="Major">Major</option>
+            <option value="Minor">Minor</option>
+            <option value="Advisory">Advisory</option>
+          </select>
+          <select id="f-suite" class="select">
+            <option value="All">Suite: All</option>
+            <option value="Hygiene">Hygiene</option>
+            <option value="TCS_CAD">TCS &amp; CAD</option>
+            <option value="Structures">Structures</option>
+            <option value="Geometry_IRC">IRC Geometry</option>
+            <option value="Cost_Land">Cost &amp; Forest</option>
+          </select>
+          <select id="f-status" class="select">
+            <option value="All">Status: All</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Dismissed">Dismissed</option>
+          </select>
+          <input id="f-search" type="text" class="search-input" placeholder="Filter keyword or chainage..." />
+        </div>
+      </div>
+
+      <!-- Tab 1: Findings & Split Evidence -->
+      <section id="view-observations" class="tab-view">
+        <div class="split-layout">
+          <div id="obs-list" class="obs-list"></div>
+          <div id="obs-detail" class="obs-detail panel"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Reconciliation Matrices -->
+      <section id="view-matrices" class="tab-view hidden"></section>
+
+      <!-- Tab 3: CAD Gallery -->
+      <section id="view-cad" class="tab-view hidden"></section>
+    </main>
+
+    <!-- Image Lightbox Modal -->
+    <div id="zoom-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <span id="zoom-title" class="modal-title"></span>
+          <button id="zoom-close" class="modal-close">✕</button>
+        </div>
+        <img id="zoom-img" src="" alt="Evidence" class="modal-img" />
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
